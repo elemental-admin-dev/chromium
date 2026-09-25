@@ -23,7 +23,8 @@ class PackageVersionIntervalEndpoint:
             return other
         if other._is_open:
             return self
-        cmp_code = self._version.__cmp__(other._version)
+        cmp_code = ((self._version > other._version) -
+                    (self._version < other._version))
         if not is_start:
             cmp_code *= -1
         if cmp_code > 0:
@@ -121,7 +122,7 @@ def version_interval_endpoints_from_exp(op, version):
     if op == '>>' or op == '>':
         return (exclusive_endpoint, open_endpoint)
     if op == '<<' or op == '<':
-        return (open_endpoing, exclusive_endpoint)
+        return (open_endpoint, exclusive_endpoint)
     assert op == '='
     return (inclusive_endpoint, inclusive_endpoint)
 

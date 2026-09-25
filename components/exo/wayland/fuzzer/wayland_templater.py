@@ -86,7 +86,8 @@ def ClangFormat(source, filename):
   stdout_output, stderr_output = proc.communicate(input=source.encode('utf8'))
   retcode = proc.wait()
   if retcode != 0:
-      raise CalledProcessError(retcode, 'clang-format error: ' + stderr_output)
+      raise subprocess.CalledProcessError(
+          retcode, clang_format_cmd, stderr=stderr_output)
   return stdout_output.decode()
 
 

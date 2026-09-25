@@ -3,6 +3,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import functools
 import sys
 
 if sys.version_info.major != 2:
@@ -83,6 +84,7 @@ def compare_component(left, right):
     return compare_int(len(left), len(right))
 
 
+@functools.total_ordering
 class DebVersion:
 
     def __init__(self, version_string):

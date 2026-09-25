@@ -46,7 +46,7 @@ def get_build_dir(src_dir):
   if 'CHROMIUM_OUT_DIR' in os.environ:
     output_dir = os.environ.get('CHROMIUM_OUT_DIR').strip()
     if not output_dir:
-      raise Error('CHROMIUM_OUT_DIR environment variable is set but blank!')
+      raise ValueError('CHROMIUM_OUT_DIR environment variable is set but blank!')
   else:
     output_dir = 'out'
   return os.path.abspath(os.path.join(src_dir, output_dir))

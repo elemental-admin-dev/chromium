@@ -1348,7 +1348,7 @@ def create_proto_modules(blueprint, gn, target, is_test_target):
     # all archs.
     def get_value_arg(arg_name, sanitize=None):
         arch_values = set()
-        for arch in target.arch.values():
+        for arch_name, arch in target.arch.items():
             args = arch.args
             if not args:
                 continue
@@ -2891,7 +2891,7 @@ def configure_cc_module(module, cflags, defines, ldflags, libs, main_module,
         filegroup_module = _create_linker_script_filegroup(linker_script)
         blueprint.add_module(filegroup_module)
         linker_script_deps = f':{filegroup_module.name}'
-        assert main_module.version_script is None or main_module.version_script == linker_script_deps, f'Found different version scripts across different architectures!, target name: {main_module.name}, first linker_script: {main_module.version_script}, second linker script: {version_script_deps}'
+        assert main_module.version_script is None or main_module.version_script == linker_script_deps, f'Found different version scripts across different architectures!, target name: {main_module.name}, first linker_script: {main_module.version_script}, second linker script: {linker_script_deps}'
         main_module.version_script = linker_script_deps
     _set_linker_script(module, libs)
     for lib in libs:

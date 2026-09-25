@@ -28,7 +28,7 @@ from typing import Any, Dict, List
 def get_src_path() -> str:
   src_path = Path(__file__).parent.parent.resolve()
   if not src_path:
-    raise NotFoundError(
+    raise FileNotFoundError(
         'Could not find checkout in any parent of the current path.')
   return src_path
 

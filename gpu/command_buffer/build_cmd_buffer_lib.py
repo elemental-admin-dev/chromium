@@ -4869,7 +4869,7 @@ class BoolArgument(Argument):
 
   def GetArgAccessor(self, cmd_struct_name):
     """Returns the name of the accessor for the argument within the struct."""
-    return 'static_cast<bool>(%s.%s)' % (struct_name, self.name)
+    return 'static_cast<bool>(%s.%s)' % (cmd_struct_name, self.name)
 
 
 class GLBooleanArgument(Argument):
@@ -5089,7 +5089,8 @@ class EnumClassArgument(EnumBaseArgument):
 
   def GetArgAccessor(self, cmd_struct_name):
     """Returns the name of the accessor for the argument within the struct."""
-    return 'static_cast<%s>(%s.%s)' % (self.type_name, struct_name, self.name)
+    return 'static_cast<%s>(%s.%s)' % (self.type_name, cmd_struct_name,
+                                       self.name)
 
   def WriteSetCode(self, f, indent, var):
     f.write("%s%s = static_cast<uint32_t>(%s);\n" %

@@ -196,12 +196,12 @@ class MapFileParserGold:
     #                 0x0255fb00   0x8
     # ** common       0x02db5700   0x13ab48
     syms = self._symbols
+    prev_section_name = None
     while True:
       line = self._SkipToLineWithPrefix('.')
       if not line:
         break
       section_name = None
-      prev_section_name = None
       try:
         # Parse section name and size.
         parts = self._ParsePossiblyWrappedParts(line, 3)
@@ -221,8 +221,9 @@ class MapFileParserGold:
         if not section_name.startswith('.'):
           logging.info('Merged %s into %s', section_name, prev_section_name)
           section_name = prev_section_name
-          archive_util.ExtendSectionRangeAdjacent(section_ranges, section_name,
-                                                  section_address, section_size)
+          archive_util.ExtendSectionRangeAdjacent(self._section_ranges,
+                                                  section_name, section_address,
+                                                  section_size)
         else:
           prev_section_name = section_name
           self._section_ranges[section_name] = (section_address, section_size)

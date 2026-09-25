@@ -1333,7 +1333,7 @@ class Exporter:
     id attribute."""
     items: Dict[UniqueId, str] = {}
     for line in xml.split("\n"):
-      id = extract_annotation_id(line)
+      id = util.extract_annotation_id(line)
       if id is not None:
         items[id] = line
     return items

@@ -934,7 +934,7 @@ def _CreateContainerSpecs(apk_file_manager,
     else:
       pak_info_path = sub_args.pak_info_file
     if pak_info_path and not os.path.exists(pak_info_path):
-      on_config_error(f'File not found: {pak_info_file}. '
+      on_config_error(f'File not found: {pak_info_path}. '
                       'Ensure is_official_build=true, or use --native-only')
 
     pak_spec = PakSpec(pak_paths=sub_args.pak_files,
@@ -1066,7 +1066,7 @@ def _CreateAllContainerSpecs(apk_file_manager, top_args, json_config,
     else:
       container_name = os.path.basename(main_file)
     if set(container_name) & set('<>?'):
-      parser.error('Container name cannot have characters in "<>?"')
+      on_config_error('Container name cannot have characters in "<>?"')
 
 
     if sub_args.minimal_apks_file:

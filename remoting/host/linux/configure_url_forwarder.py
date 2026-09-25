@@ -54,7 +54,7 @@ def get_default_browser(desktop_env: str) -> str:
 
   try:
     return subprocess.check_output(args, env=env).decode('utf-8').strip()
-  except CalledProcessError as e:
+  except subprocess.CalledProcessError as e:
     print('Failed to execute', args, ':', e, file=sys.stderr)
     return ''
 
@@ -113,7 +113,7 @@ def load_host_settings_file() -> dict[str, str]:
   with open(HOST_SETTINGS_PATH, 'r') as settings_file:
     try:
       return json.load(settings_file)
-    except JSONDecodeError as e:
+    except json.JSONDecodeError as e:
       print('Failed to load JSON file:', e, file=sys.stderr)
       return {}
 

@@ -72,6 +72,16 @@ assert (
         True,
         deb_version.DebVersion('2:1.2.3-1'),
         package='libbaz'))
+assert (package_version_interval.parse_dep('libqux (<< 3.0)') == make_interval(
+    True,
+    None,
+    None,
+    False,
+    False,
+    deb_version.DebVersion('3.0'),
+    package='libqux'))
+assert (package_version_interval.parse_dep('libqux (< 3.0)') ==
+        package_version_interval.parse_dep('libqux (<< 3.0)'))
 
 # PackageVersionInterval.implies() test.
 assert package_version_interval.parse_dep('libfoo').implies(

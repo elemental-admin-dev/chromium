@@ -9,6 +9,7 @@ case in parallel repeatedly to identify flaky tests.
 
 from __future__ import print_function
 
+import optparse
 import os
 import re
 import subprocess
@@ -159,6 +160,8 @@ def FindUnaryFlakiness(test_path, output_path, num_procs, num_repeats, timeout):
 
 
 def main():
+  parser = optparse.OptionParser(usage='%prog <path to test binary>')
+  _, args = parser.parse_args()
   if not args:
     parser.error('You must specify a path to test!')
   if not os.path.exists(args[0]):

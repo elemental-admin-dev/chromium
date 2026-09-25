@@ -2315,7 +2315,7 @@ def main():
 
   if not options.start:
     # If no modal command-line options specified, print an error and exit.
-    print(EPILOG, file=sys.stderr)
+    print(parser.epilog, file=sys.stderr)
     return 1
 
   # Determine whether a desktop is already active for the specified host

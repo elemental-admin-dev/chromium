@@ -7,7 +7,7 @@ import sys
 from functools import partial
 from generators.mojom_cpp_generator import _NameFormatter as CppNameFormatter
 from generators.mojom_cpp_generator import Generator as CppGenerator
-from generators.mojom_cpp_generator import IsNativeOnlyKind, NamespaceToArray, UseCustomSerializer
+from generators.mojom_cpp_generator import GetCppPodType, IsNativeOnlyKind, NamespaceToArray, UseCustomSerializer
 import mojom.generate.generator as generator
 import mojom.generate.module as mojom
 import mojom.generate.pack as pack

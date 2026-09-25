@@ -71,7 +71,8 @@ def find_all_interactive_ui_tests_sources(out_dir):
 
     return interactive_tests_sources
   except subprocess.CalledProcessError as e:
-    raise CommandError(e.cmd, e.returncode, e.output) from None
+    raise RuntimeError(f'Command {e.cmd} failed with exit code '
+                       f'{e.returncode}: {e.output}') from None
 
 
 def find_interactive_ui_tests(filepath, interactive_tests):

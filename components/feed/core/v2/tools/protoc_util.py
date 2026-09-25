@@ -8,6 +8,7 @@
 
 import glob
 import os
+import sys
 import subprocess
 
 _protoc_path = None

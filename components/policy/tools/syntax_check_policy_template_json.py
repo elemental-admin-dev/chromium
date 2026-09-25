@@ -1450,14 +1450,14 @@ class PolicyTemplateChecker(object):
         if not old_schema['$ref'] in schemas_by_id:
           raise NotImplementedError(
               'Policy %s uses unknown $ref %s in old_schema' %
-              (policy['name'], old_schema['$ref']))
+              (schema_key_path[0], old_schema['$ref']))
         old_schema = schemas_by_id[old_schema['$ref']]
 
       if '$ref' in new_schema:
         if not new_schema['$ref'] in schemas_by_id:
           raise NotImplementedError(
               'Policy %s uses unknown $ref %s in new_schema' %
-              (policy['name'], new_schema['$ref']))
+              (schema_key_path[0], new_schema['$ref']))
         new_schema = schemas_by_id[new_schema['$ref']]
 
     # For schemas that define a 'type', make sure they match.

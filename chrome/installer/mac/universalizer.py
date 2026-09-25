@@ -70,7 +70,7 @@ def _file_type_for_stat(st):
     if stat.S_ISDIR(st.st_mode):
         return 'directory'
 
-    raise Exception('unknown file type for mode 0o%o' % mode)
+    raise Exception('unknown file type for mode 0o%o' % st.st_mode)
 
 
 def _sole_list_element(l, exception_message):

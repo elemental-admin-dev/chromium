@@ -333,7 +333,7 @@ def TranslateVersionCode(version_code, is_webview=False):
         package_name = package
         break
   if not package_name:
-    raise Error(f'Unable to match package with package_digit={package_digit} '
+    raise ValueError(f'Unable to match package with package_digit={package_digit} '
                 f'and is_webview={is_webview}')
 
   for arch, bitness_to_number in (_GetAbisToDigitMask(build_number,

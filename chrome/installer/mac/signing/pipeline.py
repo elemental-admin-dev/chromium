@@ -11,6 +11,7 @@ The pipeline module orchestrates the entire signing process, which includes:
 
 import asyncio
 import os.path
+import subprocess
 
 from signing import commands, logger, model, modification, notarize, parts, signing
 

@@ -4,6 +4,7 @@
 """Helpers for determining Component of directories."""
 
 import functools
+import logging
 import os
 import re
 
