@@ -30,7 +30,7 @@ def Ascii2Der(txt):
 
 def MakePemBlock(text, der, name):
   b64 = base64.b64encode(der)
-  wrapped = '\n'.join(b64[pos:pos + 64] for pos in xrange(0, len(b64), 64))
+  wrapped = '\n'.join(b64[pos:pos + 64] for pos in range(0, len(b64), 64))
   return '%s\n\n%s\n-----BEGIN %s-----\n%s\n-----END %s-----' % (
       HEADER, text, name, wrapped, name)
 

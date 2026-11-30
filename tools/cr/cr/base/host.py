@@ -161,7 +161,7 @@ class Host(cr.Plugin, cr.Plugin.Type):
       True if the response was yes.
     """
     options = 'Y/n' if default else 'y/N'
-    result = raw_input(question + ' [' + options + '] ').lower()
+    result = input(question + ' [' + options + '] ').lower()
     if result == '':
       return default
     return result in ['y', 'yes']

@@ -24,7 +24,7 @@ if __name__ == '__main__':
   logging.info('WebDriver is listening on port %d.'
                % VM_CHROMEDRIVER_PORT)
   logging.info('Machine prepared for VM snapshot.')
-  raw_input('Please snapshot the VM and hit ENTER when done to '
+  input('Please snapshot the VM and hit ENTER when done to '
             'terminate this script.')
   pyuitest.tearDown()
   del pyuitest

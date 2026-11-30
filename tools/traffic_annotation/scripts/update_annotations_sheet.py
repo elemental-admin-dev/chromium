@@ -477,7 +477,7 @@ def main():
 
     if not args.yes:
       print("Proceed with update?")
-      if raw_input("(Y/n): ").strip().lower() != "y":
+      if input("(Y/n): ").strip().lower() != "y":
         return -1
 
     if main_sheet_needs_update:

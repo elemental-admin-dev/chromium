@@ -102,7 +102,7 @@ def main():
   with Connect(options) as tracing_backend:
     tracing_backend.StartTracing(options.category_filter,
                                  options.record_continuously, options.systrace)
-    raw_input('Capturing trace. Press Enter to stop...')
+    input('Capturing trace. Press Enter to stop...')
     output_path_base = GetOutputFilePath(options)
     output_path = tracing_backend.StopTracing(output_path_base)
 

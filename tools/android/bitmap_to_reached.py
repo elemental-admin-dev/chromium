@@ -38,7 +38,7 @@ def _DumpToOffsets(filename):
     bitfield = f.read()
   assert len(bitfield) % SIZEOF_INT == 0
   count = len(bitfield) / SIZEOF_INT
-  for i in xrange(count):
+  for i in range(count):
     entry = struct.unpack_from('<I', bitfield, offset=i * SIZEOF_INT)[0]
     for bit in range(BITS_IN_INT):
       if entry & (1 << bit):

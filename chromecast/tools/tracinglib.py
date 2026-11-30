@@ -184,7 +184,7 @@ class TracingBackend(object):
     value = res.get('params', {}).get('value')
     response_id = res.get('id', None)
     if 'Tracing.dataCollected' == method:
-      if type(value) in [str, unicode]:
+      if type(value) is str:
         self._tracing_data.append(value)
       elif type(value) is list:
         self._tracing_data.extend(value)

@@ -79,7 +79,7 @@ def AddHeadersNextToCC(headers, skip_ambiguous=True):
       if skip_ambiguous:
         continue
 
-      picked = raw_input('Pick the matches ("2,3" for multiple): ')
+      picked = input('Pick the matches ("2,3" for multiple): ')
       try:
         matches = [matches[int(i) - 1] for i in picked.split(',')]
       except (ValueError, IndexError):
@@ -172,7 +172,7 @@ def RemoveHeader(headers, skip_ambiguous=True):
       if skip_ambiguous:
         continue
 
-      picked = raw_input('Pick the matches ("2,3" for multiple): ')
+      picked = input('Pick the matches ("2,3" for multiple): ')
       try:
         matches = [matches[int(i) - 1] for i in picked.split(',')]
       except (ValueError, IndexError):

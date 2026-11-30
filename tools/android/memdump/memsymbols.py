@@ -58,7 +58,7 @@ def _GetResidentPagesSet(memdump_contents, lib_name, verbose):
 
     r = MAP_RX.match(line)
     if not r:
-      sys.stderr.write('Skipping %s from %s\n' % (line, memdump_file))
+      sys.stderr.write('Skipping %s\n' % line)
       continue
 
     map_start = int(r.group(1), 16)
@@ -89,7 +89,7 @@ def _GetResidentPagesSet(memdump_contents, lib_name, verbose):
       print('')
 
     assert(bitmap_pages_count >= map_pages_count)
-    for i in xrange(map_pages_count):
+    for i in range(map_pages_count):
       bitmap_idx = i / 8
       bitmap_off = i % 8
       if (bitmap_idx < len(bitmap) and

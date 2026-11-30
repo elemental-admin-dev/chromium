@@ -25,10 +25,10 @@ def parse_bitfield(bitfield, word_bits):
   group_count = len(groups)
   result_bits = []
 
-  for group_index in xrange(group_count):
+  for group_index in range(group_count):
     group_val = int(groups[group_count - 1 - group_index], 16)
 
-    for group_bit in xrange(word_bits):
+    for group_bit in range(word_bits):
       if group_val & (1 << group_bit):
         result_bits.append(group_index * word_bits + group_bit)
 
