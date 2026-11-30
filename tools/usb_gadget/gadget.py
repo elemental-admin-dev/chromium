@@ -120,6 +120,8 @@ class Gadget(object):
     self.AddDeviceCapabilityDescriptor(self._ms_os20_platform_descriptor)
 
   def SetMicrosoftCompatId(self, interface_number, compat_id, sub_compat_id=''):
+    compat_id = compat_id.encode('ascii')
+    sub_compat_id = sub_compat_id.encode('ascii')
     self._ms_compat_ids[interface_number] = (compat_id, sub_compat_id)
     if self._ms_os20_config_subset is not None:
       function_header = msos20_descriptors.FunctionSubsetHeader(
@@ -427,8 +429,8 @@ class Gadget(object):
       length = 2 + len(self._strings) * 2
       header = struct.pack('<BB', length, usb_constants.DescriptorType.STRING)
       lang_codes = [struct.pack('<H', lang)
-                    for lang in self._strings.iterkeys()]
-      buf = header + ''.join(lang_codes)
+                    for lang in self._strings.keys()]
+      buf = header + b''.join(lang_codes)
       assert len(buf) == length
       return buf[:length]
     if index == 0xEE and lang == 0 and self._ms_vendor_code_v1 is not None:
@@ -481,8 +483,8 @@ class Gadget(object):
       return header[:length]
 
     buf = header
-    for interface in xrange(max_interface + 1):
-      compat_id, sub_compat_id = self._ms_compat_ids.get(interface, ('', ''))
+    for interface in range(max_interface + 1):
+      compat_id, sub_compat_id = self._ms_compat_ids.get(interface, (b'', b''))
       buf += struct.pack('<BB8s8sxxxxxx',
                          interface, 0x01, compat_id, sub_compat_id)
     return buf[:length]

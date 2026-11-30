@@ -148,7 +148,7 @@ class Descriptor(object):
     fields = {field.name for field in self._fields}
     required_fields = {field.name for field in self._fields if field.required}
 
-    for arg, value in kwargs.iteritems():
+    for arg, value in kwargs.items():
       if arg not in fields:
         raise TypeError('Unexpected field: {}'.format(arg))
 
@@ -239,7 +239,7 @@ class DescriptorContainer(Descriptor):
   def Encode(self):
     bufs = [super(DescriptorContainer, self).Encode()]
     bufs.extend(descriptor.Encode() for descriptor in self._descriptors)
-    return ''.join(bufs)
+    return b''.join(bufs)
 
   def __str__(self):
     return '{}\n{}'.format(super(DescriptorContainer, self).__str__(),
@@ -287,7 +287,7 @@ class ConfigurationDescriptor(DescriptorContainer):
 
   @property
   def num_interfaces(self):
-    interface_numbers = {key[0] for key in self._interfaces.iterkeys()}
+    interface_numbers = {key[0] for key in self._interfaces.keys()}
     return len(interface_numbers)
 
   def AddInterface(self, interface):
@@ -299,7 +299,7 @@ class ConfigurationDescriptor(DescriptorContainer):
     self.Add(interface)
 
   def GetInterfaces(self):
-    return self._interfaces.values()
+    return list(self._interfaces.values())
 
 ConfigurationDescriptor.AddComputedField('bLength', 'B', 'struct_size')
 ConfigurationDescriptor.AddFixedField(
@@ -335,7 +335,7 @@ class InterfaceDescriptor(DescriptorContainer):
     self.Add(endpoint)
 
   def GetEndpoints(self):
-    return self._endpoints.values()
+    return list(self._endpoints.values())
 
 InterfaceDescriptor.AddComputedField('bLength', 'B', 'struct_size')
 InterfaceDescriptor.AddFixedField('bDescriptorType', 'B',
@@ -394,7 +394,7 @@ class HidDescriptor(Descriptor):
     bufs = [super(HidDescriptor, self).Encode()]
     bufs.extend(struct.pack('<BH', typ, length)
                 for typ, length in self._descriptors)
-    return ''.join(bufs)
+    return b''.join(bufs)
 
   def __str__(self):
     return '{}\n{}'.format(

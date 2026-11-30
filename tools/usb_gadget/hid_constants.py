@@ -111,30 +111,30 @@ class Mouse(object):
 
 
 KEY_CODES = {}
-for key, code in zip(xrange(ord('a'), ord('z') + 1), xrange(4, 30)):
+for key, code in zip(range(ord('a'), ord('z') + 1), range(4, 30)):
   KEY_CODES[chr(key)] = code
-for key, code in zip(xrange(ord('1'), ord('9') + 1), xrange(30, 39)):
+for key, code in zip(range(ord('1'), ord('9') + 1), range(30, 39)):
   KEY_CODES[chr(key)] = code
-for key, code in zip(['Enter', 'Esc', 'Backspace', 'Tab', ' '], xrange(40, 45)):
+for key, code in zip(['Enter', 'Esc', 'Backspace', 'Tab', ' '], range(40, 45)):
   KEY_CODES[key] = code
-for key, code in zip('-=[]\\', xrange(45, 50)):
+for key, code in zip('-=[]\\', range(45, 50)):
   KEY_CODES[key] = code
-for key, code in zip(';\'`,./', xrange(51, 57)):
+for key, code in zip(';\'`,./', range(51, 57)):
   KEY_CODES[key] = code
 for key, code in zip(
     ['CapsLock', 'F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F8', 'F9', 'F10',
      'F11', 'F12', 'PrintScreen', 'ScrollLock', 'Pause', 'Insert', 'Home',
      'PageUp', 'PageDown', 'Delete', 'End', 'PageDown', 'RightArrow',
      'LeftArrow', 'DownArrow', 'UpArrow', 'NumLock'],
-    xrange(57, 84)):
+    range(57, 84)):
   KEY_CODES[key] = code
 
 SHIFT_KEY_CODES = {}
-for key, code in zip(xrange(ord('A'), ord('Z') + 1), xrange(4, 30)):
+for key, code in zip(range(ord('A'), ord('Z') + 1), range(4, 30)):
   SHIFT_KEY_CODES[chr(key)] = code
-for key, code in zip('!@#$%^&*()', xrange(30, 40)):
+for key, code in zip('!@#$%^&*()', range(30, 40)):
   SHIFT_KEY_CODES[key] = code
-for key, code in zip('_+{}|', xrange(45, 50)):
+for key, code in zip('_+{}|', range(45, 50)):
   SHIFT_KEY_CODES[key] = code
-for key, code in zip(':"~<>?', xrange(51, 57)):
+for key, code in zip(':"~<>?', range(51, 57)):
   SHIFT_KEY_CODES[key] = code

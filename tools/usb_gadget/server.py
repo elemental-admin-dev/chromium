@@ -13,7 +13,8 @@ import re
 import subprocess
 import sys
 import time
-import urllib2
+import urllib.error
+import urllib.request
 
 from tornado import httpserver
 from tornado import ioloop
@@ -78,7 +79,7 @@ class UpdateHandler(web.RequestHandler):
     with open(filename, 'wb') as f:
       f.write(content)
 
-    args = ['/usr/bin/python', filename,
+    args = [sys.executable, filename,
             '--interface', interface,
             '--port', str(port),
             '--hardware', hardware]
@@ -107,13 +108,13 @@ class UpdateHandler(web.RequestHandler):
         return
 
       try:
-        f = urllib2.urlopen('http://{}/version'.format(address))
+        f = urllib.request.urlopen('http://{}/version'.format(address))
         if f.getcode() == 200:
           # Update complete, wait 1 second to make sure buffers are flushed.
           io_loop = ioloop.IOLoop.instance()
           io_loop.add_timeout(datetime.timedelta(seconds=1), io_loop.stop)
           return
-      except urllib2.URLError:
+      except urllib.error.URLError:
         pass
       time.sleep(0.1)
 

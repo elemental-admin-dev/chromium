@@ -19,11 +19,11 @@ class MouseGadgetTest(unittest.TestCase):
     chip = mock.Mock()
     g.Connected(chip, usb_constants.Speed.FULL)
     g.ButtonDown(hid_constants.Mouse.BUTTON_1)
-    self.assertEqual(g.ControlRead(0xA1, 1, 0x0100, 0, 8), '\x01\x00\x00')
+    self.assertEqual(g.ControlRead(0xA1, 1, 0x0100, 0, 8), b'\x01\x00\x00')
     g.ButtonUp(hid_constants.Mouse.BUTTON_1)
     chip.SendPacket.assert_has_calls([
-        mock.call(0x81, '\x01\x00\x00'),
-        mock.call(0x81, '\x00\x00\x00'),
+        mock.call(0x81, b'\x01\x00\x00'),
+        mock.call(0x81, b'\x00\x00\x00'),
     ])
 
   def test_move(self):
@@ -31,7 +31,7 @@ class MouseGadgetTest(unittest.TestCase):
     chip = mock.Mock()
     g.Connected(chip, usb_constants.Speed.FULL)
     g.Move(-1, 1)
-    chip.SendPacket.assert_called(0x81, '\x00\xFF\x01')
+    chip.SendPacket.assert_called_once_with(0x81, b'\x00\xFF\x01')
 
   def test_drag(self):
     g = mouse_gadget.MouseGadget()
@@ -41,9 +41,9 @@ class MouseGadgetTest(unittest.TestCase):
     g.Move(5, 5)
     g.ButtonUp(hid_constants.Mouse.BUTTON_1)
     chip.SendPacket.assert_has_calls([
-        mock.call(0x81, '\x01\x00\x00'),
-        mock.call(0x81, '\x01\x05\x05'),
-        mock.call(0x81, '\x00\x00\x00'),
+        mock.call(0x81, b'\x01\x00\x00'),
+        mock.call(0x81, b'\x01\x05\x05'),
+        mock.call(0x81, b'\x00\x00\x00'),
     ])
 
 if __name__ == '__main__':

@@ -122,18 +122,18 @@ class GadgetTest(unittest.TestCase):
 
   def test_get_descriptors(self):
     g = gadget.Gadget(device_desc, fs_config_desc, hs_config_desc)
-    self.assertEquals(g.GetDeviceDescriptor(), device_desc)
-    self.assertEquals(g.GetFullSpeedConfigurationDescriptor(), fs_config_desc)
-    self.assertEquals(g.GetHighSpeedConfigurationDescriptor(), hs_config_desc)
-    with self.assertRaisesRegexp(RuntimeError, 'not connected'):
+    self.assertEqual(g.GetDeviceDescriptor(), device_desc)
+    self.assertEqual(g.GetFullSpeedConfigurationDescriptor(), fs_config_desc)
+    self.assertEqual(g.GetHighSpeedConfigurationDescriptor(), hs_config_desc)
+    with self.assertRaisesRegex(RuntimeError, 'not connected'):
       g.GetConfigurationDescriptor()
 
   def test_connect_full_speed(self):
     g = gadget.Gadget(device_desc, fs_config_desc, hs_config_desc)
     g.Connected(mock.Mock(), usb_constants.Speed.FULL)
     self.assertTrue(g.IsConnected())
-    self.assertEquals(g.GetSpeed(), usb_constants.Speed.FULL)
-    self.assertEquals(g.GetConfigurationDescriptor(), fs_config_desc)
+    self.assertEqual(g.GetSpeed(), usb_constants.Speed.FULL)
+    self.assertEqual(g.GetConfigurationDescriptor(), fs_config_desc)
     g.Disconnected()
     self.assertFalse(g.IsConnected())
 
@@ -141,44 +141,44 @@ class GadgetTest(unittest.TestCase):
     g = gadget.Gadget(device_desc, fs_config_desc, hs_config_desc)
     g.Connected(mock.Mock(), usb_constants.Speed.HIGH)
     self.assertTrue(g.IsConnected())
-    self.assertEquals(g.GetSpeed(), usb_constants.Speed.HIGH)
-    self.assertEquals(g.GetConfigurationDescriptor(), hs_config_desc)
+    self.assertEqual(g.GetSpeed(), usb_constants.Speed.HIGH)
+    self.assertEqual(g.GetConfigurationDescriptor(), hs_config_desc)
     g.Disconnected()
     self.assertFalse(g.IsConnected())
 
   def test_string_index_out_of_range(self):
     g = gadget.Gadget(device_desc, fs_config_desc, hs_config_desc)
-    with self.assertRaisesRegexp(ValueError, 'index out of range'):
+    with self.assertRaisesRegex(ValueError, 'index out of range'):
       g.AddStringDescriptor(0, 'Hello world!')
 
   def test_language_id_out_of_range(self):
     g = gadget.Gadget(device_desc, fs_config_desc, hs_config_desc)
-    with self.assertRaisesRegexp(ValueError, 'language code out of range'):
+    with self.assertRaisesRegex(ValueError, 'language code out of range'):
       g.AddStringDescriptor(1, 'Hello world!', lang=-1)
 
   def test_get_languages(self):
     g = gadget.Gadget(device_desc, fs_config_desc, hs_config_desc)
     g.AddStringDescriptor(1, 'Hello world!')
     desc = g.ControlRead(0x80, 6, 0x0300, 0, 255)
-    self.assertEquals(desc, '\x04\x03\x09\x04')
+    self.assertEqual(desc, b'\x04\x03\x09\x04')
 
   def test_get_string_descriptor(self):
     g = gadget.Gadget(device_desc, fs_config_desc, hs_config_desc)
     g.AddStringDescriptor(1, 'Hello world!')
     desc = g.ControlRead(0x80, 6, 0x0301, 0x0409, 255)
-    self.assertEquals(desc, '\x1A\x03H\0e\0l\0l\0o\0 \0w\0o\0r\0l\0d\0!\0')
+    self.assertEqual(desc, b'\x1A\x03H\0e\0l\0l\0o\0 \0w\0o\0r\0l\0d\0!\0')
 
   def test_get_missing_string_descriptor(self):
     g = gadget.Gadget(device_desc, fs_config_desc, hs_config_desc)
     g.AddStringDescriptor(1, 'Hello world!')
     desc = g.ControlRead(0x80, 6, 0x0302, 0x0409, 255)
-    self.assertEquals(desc, None)
+    self.assertEqual(desc, None)
 
   def test_get_missing_string_language(self):
     g = gadget.Gadget(device_desc, fs_config_desc, hs_config_desc)
     g.AddStringDescriptor(1, 'Hello world!')
     desc = g.ControlRead(0x80, 6, 0x0301, 0x040C, 255)
-    self.assertEquals(desc, None)
+    self.assertEqual(desc, None)
 
   def test_class_and_vendor_transfers(self):
     g = gadget.Gadget(device_desc, fs_config_desc, hs_config_desc)
@@ -255,19 +255,19 @@ class GadgetTest(unittest.TestCase):
 
   def test_send_packet_disconnected(self):
     g = gadget.Gadget(device_desc, fs_config_desc, hs_config_desc)
-    with self.assertRaisesRegexp(RuntimeError, 'not connected'):
+    with self.assertRaisesRegex(RuntimeError, 'not connected'):
       g.SendPacket(0x81, 'Hello world!')
     g.Connected(mock.Mock(), usb_constants.Speed.HIGH)
     g.SendPacket(0x81, 'Hello world!')
     g.Disconnected()
-    with self.assertRaisesRegexp(RuntimeError, 'not connected'):
+    with self.assertRaisesRegex(RuntimeError, 'not connected'):
       g.SendPacket(0x81, 'Hello world!')
 
   def test_send_invalid_endpoint(self):
     g = gadget.Gadget(device_desc, fs_config_desc, hs_config_desc)
     chip = mock.Mock()
     g.Connected(chip, usb_constants.Speed.HIGH)
-    with self.assertRaisesRegexp(ValueError, 'non-input endpoint'):
+    with self.assertRaisesRegex(ValueError, 'non-input endpoint'):
       g.SendPacket(0x01, 'Hello world!')
 
   def test_receive_packet(self):
@@ -290,7 +290,7 @@ class GadgetTest(unittest.TestCase):
                                          0x0000,
                                          0x12)
     self.assertEqual(os_string_descriptor,
-                     "\x12\x03M\x00S\x00F\x00T\x001\x000\x000\x00\x42\x00")
+                     b"\x12\x03M\x00S\x00F\x00T\x001\x000\x000\x00\x42\x00")
 
   def test_get_microsoft_os_compat_id_descriptor(self):
     g = gadget.Gadget(device_desc, fs_config_desc, hs_config_desc)
@@ -300,14 +300,14 @@ class GadgetTest(unittest.TestCase):
     g.Connected(chip, usb_constants.Speed.HIGH)
 
     expected_compatid_header = \
-        "\x28\x00\x00\x00\x00\x01\x04\x00\x01\0\0\0\0\0\0\0"
+        b"\x28\x00\x00\x00\x00\x01\x04\x00\x01\0\0\0\0\0\0\0"
     compatid_header = g.ControlRead(0xC0, 0x42, 0x0000, 0x0004, 0x0010)
     self.assertEqual(compatid_header, expected_compatid_header)
 
     compatid_descriptor = g.ControlRead(0xC0, 0x42, 0x0000, 0x0004, 0x0028)
     self.assertEqual(compatid_descriptor,
                      expected_compatid_header +
-                     "\x00\x01WINUSB\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0")
+                     b"\x00\x01WINUSB\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0")
 
   def test_get_bos_descriptor(self):
     g = gadget.Gadget(device_desc, fs_config_desc, hs_config_desc)
@@ -317,11 +317,11 @@ class GadgetTest(unittest.TestCase):
     g.AddDeviceCapabilityDescriptor(usb_descriptors.ContainerIdDescriptor(
         ContainerID=container_id.bytes_le))
     bos_descriptor_header = g.ControlRead(0x80, 0x06, 0x0F00, 0x0000, 5)
-    self.assertEquals('\x05\x0F\x19\x00\x01', bos_descriptor_header)
+    self.assertEqual(b'\x05\x0F\x19\x00\x01', bos_descriptor_header)
 
     bos_descriptor = g.ControlRead(0x80, 0x06, 0x0F00, 0x0000, 25)
-    self.assertEquals(
-        '\x05\x0F\x19\x00\x01\x14\x10\x04\x00' + container_id.bytes_le,
+    self.assertEqual(
+        b'\x05\x0F\x19\x00\x01\x14\x10\x04\x00' + container_id.bytes_le,
         bos_descriptor)
 
   def test_get_microsoft_os_20_descriptor_set(self):
@@ -332,19 +332,19 @@ class GadgetTest(unittest.TestCase):
     g.Connected(chip, usb_constants.Speed.HIGH)
 
     bos_descriptor = g.ControlRead(0x80, 0x06, 0x0F00, 0x0000, 33)
-    self.assertEquals(
-        '\x05\x0F\x21\x00\x01' +
-        '\x1C\x10\x05\x00' +
+    self.assertEqual(
+        b'\x05\x0F\x21\x00\x01' +
+        b'\x1C\x10\x05\x00' +
         uuid.UUID('{D8DD60DF-4589-4CC7-9CD2-659D9E648A9F}').bytes_le +
-        '\x00\x00\x03\x06\x2E\x00\x42\x00',
+        b'\x00\x00\x03\x06\x2E\x00\x42\x00',
         bos_descriptor)
 
     descriptor_set = g.ControlRead(0xC0, 0x42, 0x0000, 0x0007, 48)
-    self.assertEquals(
-        '\x0A\x00\x00\x00\x00\x00\x03\x06\x2E\x00' +
-        '\x08\x00\x01\x00\x00\x00\x24\x00' +
-        '\x08\x00\x02\x00\x00\x00\x1C\x00' +
-        '\x14\x00\x03\x00WINUSB\0\0\0\0\0\0\0\0\0\0',
+    self.assertEqual(
+        b'\x0A\x00\x00\x00\x00\x00\x03\x06\x2E\x00' +
+        b'\x08\x00\x01\x00\x00\x00\x24\x00' +
+        b'\x08\x00\x02\x00\x00\x00\x1C\x00' +
+        b'\x14\x00\x03\x00WINUSB\0\0\0\0\0\0\0\0\0\0',
         descriptor_set)
 
 

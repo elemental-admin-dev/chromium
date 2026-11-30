@@ -103,7 +103,7 @@ class LinuxGadgetfs(object):
     """Bind a gadget to the USB peripheral controller."""
     self._gadget = gadget
     self._fd = os.open(os.path.join(self._ep_dir, self._chip), os.O_RDWR)
-    buf = ''.join([struct.pack('=I', 0),
+    buf = b''.join([struct.pack('=I', 0),
                    gadget.GetFullSpeedConfigurationDescriptor().Encode(),
                    gadget.GetHighSpeedConfigurationDescriptor().Encode(),
                    gadget.GetDeviceDescriptor().Encode()])
@@ -164,14 +164,14 @@ class LinuxGadgetfs(object):
         print('SETUP STALL')
         try:
           os.read(self._fd, 0)  # Backwards I/O stalls the pipe.
-        except OSError, e:
+        except OSError as e:
           # gadgetfs always returns EL2HLT which we should ignore.
           if e.errno != errno.EL2HLT:
             raise
       else:
         os.write(self._fd, data)
     else:
-      data = ''
+      data = b''
       if length:
         data = os.read(self._fd, length)
       result = self._gadget.ControlWrite(
@@ -179,8 +179,8 @@ class LinuxGadgetfs(object):
       if result is None:
         print('SETUP STALL')
         try:
-          os.write(self._fd, '')  # Backwards I/O stalls the pipe.
-        except OSError, e:
+          os.write(self._fd, b'')  # Backwards I/O stalls the pipe.
+        except OSError as e:
           # gadgetfs always returns EL2HLT which we should ignore.
           if e.errno != errno.EL2HLT:
             raise
@@ -233,9 +233,9 @@ class LinuxGadgetfs(object):
           bmAttributes=0,
           wMaxPacketSize=0,
           bInterval=0)
-      buf = ''.join([buf, full_speed_endpoint.Encode(), endpoint_desc.Encode()])
+      buf = b''.join([buf, full_speed_endpoint.Encode(), endpoint_desc.Encode()])
     else:
-      buf = ''.join([buf, endpoint_desc.Encode()])
+      buf = b''.join([buf, endpoint_desc.Encode()])
     os.write(fd, buf)
 
     pipe_r, pipe_w = multiprocessing.Pipe(False)
@@ -297,8 +297,8 @@ class LinuxGadgetfs(object):
       if endpoint_addr & usb_constants.Dir.IN:
         os.read(fd, 0)
       else:
-        os.write(fd, '')
-    except OSError, e:
+        os.write(fd, b'')
+    except OSError as e:
       # gadgetfs always returns EBADMSG which we should ignore.
       if e.errno != errno.EBADMSG:
         raise

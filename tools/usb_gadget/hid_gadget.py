@@ -115,12 +115,12 @@ class HidCompositeFeature(composite_gadget.CompositeFeature):
 
   def Connected(self, gadget):
     super(HidCompositeFeature, self).Connected(gadget)
-    for report_id, feature in self._features.iteritems():
+    for report_id, feature in self._features.items():
       feature.Connected(self, report_id)
 
   def Disconnected(self):
     super(HidCompositeFeature, self).Disconnected()
-    for feature in self._features.itervalues():
+    for feature in self._features.values():
       feature.Disconnected()
 
   def StandardControlRead(self, recipient, request, value, index, length):
@@ -276,7 +276,7 @@ class HidCompositeFeature(composite_gadget.CompositeFeature):
     if 0 in self._features:
       self._features[0].SetOutputReport(data)
     elif len(data) >= 1:
-      report_id, = struct.unpack('B', data[0])
+      report_id = data[0]
       feature = self._features.get(report_id, None)
       if feature is None or feature.SetOutputReport(data[1:]) is None:
         self.HaltEndpoint(endpoint)

@@ -20,13 +20,13 @@ class KeyboardGadgetTest(unittest.TestCase):
     g.Connected(chip, usb_constants.Speed.FULL)
     g.KeyDown(0x04)
     self.assertEqual(g.ControlRead(0xA1, 1, 0x0100, 0, 8),
-                     '\x00\x00\x04\x00\x00\x00\x00\x00')
+                     b'\x00\x00\x04\x00\x00\x00\x00\x00')
     g.KeyUp(0x04)
     self.assertEqual(g.ControlRead(0xA1, 1, 0x0100, 0, 8),
-                     '\x00\x00\x00\x00\x00\x00\x00\x00')
+                     b'\x00\x00\x00\x00\x00\x00\x00\x00')
     chip.SendPacket.assert_has_calls([
-        mock.call(0x81, '\x00\x00\x04\x00\x00\x00\x00\x00'),
-        mock.call(0x81, '\x00\x00\x00\x00\x00\x00\x00\x00'),
+        mock.call(0x81, b'\x00\x00\x04\x00\x00\x00\x00\x00'),
+        mock.call(0x81, b'\x00\x00\x00\x00\x00\x00\x00\x00'),
     ])
 
   def test_key_press_with_modifier(self):
@@ -40,12 +40,12 @@ class KeyboardGadgetTest(unittest.TestCase):
     g.KeyUp(0x05)
     g.ModifierUp(hid_constants.ModifierKey.L_SHIFT)
     chip.SendPacket.assert_has_calls([
-        mock.call(0x81, '\x02\x00\x00\x00\x00\x00\x00\x00'),
-        mock.call(0x81, '\x02\x00\x04\x00\x00\x00\x00\x00'),
-        mock.call(0x81, '\x02\x00\x04\x05\x00\x00\x00\x00'),
-        mock.call(0x81, '\x02\x00\x00\x05\x00\x00\x00\x00'),
-        mock.call(0x81, '\x02\x00\x00\x00\x00\x00\x00\x00'),
-        mock.call(0x81, '\x00\x00\x00\x00\x00\x00\x00\x00'),
+        mock.call(0x81, b'\x02\x00\x00\x00\x00\x00\x00\x00'),
+        mock.call(0x81, b'\x02\x00\x04\x00\x00\x00\x00\x00'),
+        mock.call(0x81, b'\x02\x00\x04\x05\x00\x00\x00\x00'),
+        mock.call(0x81, b'\x02\x00\x00\x05\x00\x00\x00\x00'),
+        mock.call(0x81, b'\x02\x00\x00\x00\x00\x00\x00\x00'),
+        mock.call(0x81, b'\x00\x00\x00\x00\x00\x00\x00\x00'),
     ])
 
   def test_set_leds(self):
@@ -53,12 +53,12 @@ class KeyboardGadgetTest(unittest.TestCase):
     chip = mock.Mock()
     g.Connected(chip, usb_constants.Speed.FULL)
     g.SetConfiguration(1)
-    self.assertEqual(g.ControlRead(0xA1, 1, 0x0200, 0, 8), '\x00')
-    self.assertTrue(g.ControlWrite(0x21, 9, 0x0200, 0, '\x01'))
-    self.assertEqual(g.ControlRead(0xA1, 1, 0x0200, 0, 8), '\x01')
-    g.ReceivePacket(0x01, '\x03')
+    self.assertEqual(g.ControlRead(0xA1, 1, 0x0200, 0, 8), b'\x00')
+    self.assertTrue(g.ControlWrite(0x21, 9, 0x0200, 0, b'\x01'))
+    self.assertEqual(g.ControlRead(0xA1, 1, 0x0200, 0, 8), b'\x01')
+    g.ReceivePacket(0x01, b'\x03')
     self.assertFalse(chip.HaltEndpoint.called)
-    self.assertEqual(g.ControlRead(0xA1, 1, 0x0200, 0, 8), '\x03')
+    self.assertEqual(g.ControlRead(0xA1, 1, 0x0200, 0, 8), b'\x03')
 
 if __name__ == '__main__':
   unittest.main()

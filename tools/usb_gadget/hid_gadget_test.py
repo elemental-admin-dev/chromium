@@ -48,10 +48,10 @@ combo_report_desc = hid_descriptors.ReportDescriptor(
 class HidGadgetTest(unittest.TestCase):
 
   def test_bad_intervals(self):
-    with self.assertRaisesRegexp(ValueError, 'Full speed'):
+    with self.assertRaisesRegex(ValueError, 'Full speed'):
       hid_gadget.HidGadget(report_desc, features={}, interval_ms=50000,
                            vendor_id=0, product_id=0)
-    with self.assertRaisesRegexp(ValueError, 'High speed'):
+    with self.assertRaisesRegex(ValueError, 'High speed'):
       hid_gadget.HidGadget(report_desc, features={}, interval_ms=5000,
                            vendor_id=0, product_id=0)
 
@@ -62,7 +62,7 @@ class HidGadgetTest(unittest.TestCase):
     g.Connected(chip, usb_constants.Speed.HIGH)
     g.AddStringDescriptor(2, 'HID Gadget')
     desc = g.ControlRead(0x80, 6, 0x0302, 0x0409, 255)
-    self.assertEquals(desc, '\x16\x03H\0I\0D\0 \0G\0a\0d\0g\0e\0t\0')
+    self.assertEqual(desc, b'\x16\x03H\0I\0D\0 \0G\0a\0d\0g\0e\0t\0')
 
   def test_get_report_descriptor(self):
     g = hid_gadget.HidGadget(report_desc=report_desc, features={},
@@ -70,14 +70,14 @@ class HidGadgetTest(unittest.TestCase):
     chip = mock.Mock()
     g.Connected(chip, usb_constants.Speed.HIGH)
     desc = g.ControlRead(0x81, 6, 0x2200, 0, 63)
-    self.assertEquals(desc, report_desc)
+    self.assertEqual(desc, report_desc)
 
   def test_set_idle(self):
     g = hid_gadget.HidGadget(report_desc=report_desc, features={},
                              vendor_id=0, product_id=0)
     chip = mock.Mock()
     g.Connected(chip, usb_constants.Speed.HIGH)
-    self.assertTrue(g.ControlWrite(0x21, 0x0A, 0, 0, ''))
+    self.assertTrue(g.ControlWrite(0x21, 0x0A, 0, 0, b''))
 
   def test_class_wrong_target(self):
     g = hid_gadget.HidGadget(report_desc=report_desc, features={},
@@ -86,27 +86,27 @@ class HidGadgetTest(unittest.TestCase):
     g.Connected(chip, usb_constants.Speed.HIGH)
     self.assertIsNone(g.ControlRead(0xA0, 0, 0, 0, 0))  # Device
     self.assertIsNone(g.ControlRead(0xA1, 0, 0, 1, 0))  # Interface 1
-    self.assertIsNone(g.ControlWrite(0x20, 0, 0, 0, ''))  # Device
-    self.assertIsNone(g.ControlWrite(0x21, 0, 0, 1, ''))  # Interface 1
+    self.assertIsNone(g.ControlWrite(0x20, 0, 0, 0, b''))  # Device
+    self.assertIsNone(g.ControlWrite(0x21, 0, 0, 1, b''))  # Interface 1
 
   def test_send_report_zero(self):
     g = hid_gadget.HidGadget(report_desc=report_desc, features={},
                              vendor_id=0, product_id=0)
     chip = mock.Mock()
     g.Connected(chip, usb_constants.Speed.HIGH)
-    g.SendReport(0, 'Hello world!')
-    chip.SendPacket.assert_called_once_with(0x81, 'Hello world!')
+    g.SendReport(0, b'Hello world!')
+    chip.SendPacket.assert_called_once_with(0x81, b'Hello world!')
 
   def test_send_multiple_reports(self):
     g = hid_gadget.HidGadget(report_desc=report_desc, features={},
                              vendor_id=0, product_id=0)
     chip = mock.Mock()
     g.Connected(chip, usb_constants.Speed.HIGH)
-    g.SendReport(1, 'Hello!')
-    g.SendReport(2, 'World!')
+    g.SendReport(1, b'Hello!')
+    g.SendReport(2, b'World!')
     chip.SendPacket.assert_has_calls([
-        mock.call(0x81, '\x01Hello!'),
-        mock.call(0x81, '\x02World!'),
+        mock.call(0x81, b'\x01Hello!'),
+        mock.call(0x81, b'\x02World!'),
     ])
 
 
@@ -138,8 +138,8 @@ class HidFeatureTest(unittest.TestCase):
 
   def test_disconnected(self):
     feature = TestFeature()
-    with self.assertRaisesRegexp(RuntimeError, 'not connected'):
-      feature.SendReport('Hello world!')
+    with self.assertRaisesRegex(RuntimeError, 'not connected'):
+      feature.SendReport(b'Hello world!')
 
   def test_send_report(self):
     feature = TestFeature()
@@ -147,8 +147,8 @@ class HidFeatureTest(unittest.TestCase):
                              vendor_id=0, product_id=0)
     chip = mock.Mock()
     g.Connected(chip, usb_constants.Speed.HIGH)
-    feature.SendReport('Hello world!')
-    chip.SendPacket.assert_called_once_with(0x81, '\x01Hello world!')
+    feature.SendReport(b'Hello world!')
+    chip.SendPacket.assert_called_once_with(0x81, b'\x01Hello world!')
     g.Disconnected()
 
   def test_get_bad_report(self):
@@ -165,7 +165,7 @@ class HidFeatureTest(unittest.TestCase):
                              vendor_id=0, product_id=0)
     chip = mock.Mock()
     g.Connected(chip, usb_constants.Speed.HIGH)
-    self.assertIsNone(g.ControlWrite(0x21, 0x09, 0x0102, 0, 'Hello!'))
+    self.assertIsNone(g.ControlWrite(0x21, 0x09, 0x0102, 0, b'Hello!'))
 
   def test_get_input_report(self):
     feature = TestFeature()
@@ -174,7 +174,7 @@ class HidFeatureTest(unittest.TestCase):
     chip = mock.Mock()
     g.Connected(chip, usb_constants.Speed.HIGH)
     report = g.ControlRead(0xA1, 1, 0x0101, 0, 8)
-    self.assertEquals(report, 'Input re')
+    self.assertEqual(report, 'Input re')
 
   def test_set_input_report(self):
     feature = TestFeature()
@@ -182,8 +182,8 @@ class HidFeatureTest(unittest.TestCase):
                              vendor_id=0, product_id=0)
     chip = mock.Mock()
     g.Connected(chip, usb_constants.Speed.HIGH)
-    self.assertTrue(g.ControlWrite(0x21, 0x09, 0x0101, 0, 'Hello!'))
-    self.assertEquals(feature.input_report, 'Hello!')
+    self.assertTrue(g.ControlWrite(0x21, 0x09, 0x0101, 0, b'Hello!'))
+    self.assertEqual(feature.input_report, b'Hello!')
 
   def test_get_output_report(self):
     feature = TestFeature()
@@ -192,7 +192,7 @@ class HidFeatureTest(unittest.TestCase):
     chip = mock.Mock()
     g.Connected(chip, usb_constants.Speed.HIGH)
     report = g.ControlRead(0xA1, 1, 0x0201, 0, 8)
-    self.assertEquals(report, 'Output r')
+    self.assertEqual(report, 'Output r')
 
   def test_set_output_report(self):
     feature = TestFeature()
@@ -200,8 +200,8 @@ class HidFeatureTest(unittest.TestCase):
                              vendor_id=0, product_id=0)
     chip = mock.Mock()
     g.Connected(chip, usb_constants.Speed.HIGH)
-    self.assertTrue(g.ControlWrite(0x21, 0x09, 0x0201, 0, 'Hello!'))
-    self.assertEquals(feature.output_report, 'Hello!')
+    self.assertTrue(g.ControlWrite(0x21, 0x09, 0x0201, 0, b'Hello!'))
+    self.assertEqual(feature.output_report, b'Hello!')
 
   def test_receive_interrupt(self):
     feature = TestFeature()
@@ -210,9 +210,9 @@ class HidFeatureTest(unittest.TestCase):
     chip = mock.Mock()
     g.Connected(chip, usb_constants.Speed.HIGH)
     g.SetConfiguration(1)
-    g.ReceivePacket(0x01, '\x01Hello!')
+    g.ReceivePacket(0x01, b'\x01Hello!')
     self.assertFalse(chip.HaltEndpoint.called)
-    self.assertEquals(feature.output_report, 'Hello!')
+    self.assertEqual(feature.output_report, b'Hello!')
 
   def test_receive_interrupt_report_zero(self):
     feature = TestFeature()
@@ -221,9 +221,9 @@ class HidFeatureTest(unittest.TestCase):
     chip = mock.Mock()
     g.Connected(chip, usb_constants.Speed.HIGH)
     g.SetConfiguration(1)
-    g.ReceivePacket(0x01, 'Hello!')
+    g.ReceivePacket(0x01, b'Hello!')
     self.assertFalse(chip.HaltEndpoint.called)
-    self.assertEquals(feature.output_report, 'Hello!')
+    self.assertEqual(feature.output_report, b'Hello!')
 
   def test_receive_bad_interrupt(self):
     feature = TestFeature()
@@ -232,7 +232,7 @@ class HidFeatureTest(unittest.TestCase):
     chip = mock.Mock()
     g.Connected(chip, usb_constants.Speed.HIGH)
     g.SetConfiguration(1)
-    g.ReceivePacket(0x01, '\x00Hello!')
+    g.ReceivePacket(0x01, b'\x00Hello!')
     chip.HaltEndpoint.assert_called_once_with(0x01)
 
   def test_get_feature_report(self):
@@ -242,7 +242,7 @@ class HidFeatureTest(unittest.TestCase):
     chip = mock.Mock()
     g.Connected(chip, usb_constants.Speed.HIGH)
     report = g.ControlRead(0xA1, 1, 0x0301, 0, 8)
-    self.assertEquals(report, 'Feature ')
+    self.assertEqual(report, 'Feature ')
 
   def test_set_feature_report(self):
     feature = TestFeature()
@@ -250,8 +250,8 @@ class HidFeatureTest(unittest.TestCase):
                              vendor_id=0, product_id=0)
     chip = mock.Mock()
     g.Connected(chip, usb_constants.Speed.HIGH)
-    self.assertTrue(g.ControlWrite(0x21, 0x09, 0x0301, 0, 'Hello!'))
-    self.assertEquals(feature.feature_report, 'Hello!')
+    self.assertTrue(g.ControlWrite(0x21, 0x09, 0x0301, 0, b'Hello!'))
+    self.assertEqual(feature.feature_report, b'Hello!')
 
 
 if __name__ == '__main__':

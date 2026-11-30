@@ -12,7 +12,7 @@ import hid_constants
 
 
 def ReportDescriptor(*items):
-  return ''.join(items)
+  return b''.join(items)
 
 
 def _PackItem(tag, typ, value=0, force_length=0):
@@ -122,7 +122,7 @@ BufferedBytes = (8, True)
 def Collection(typ, *items):
   start = struct.pack('<BB', 0xA1, typ)
   end = struct.pack('<B', 0xC0)
-  return start + ''.join(items) + end
+  return start + b''.join(items) + end
 
 # Global Items
 #

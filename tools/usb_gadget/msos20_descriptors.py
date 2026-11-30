@@ -92,4 +92,4 @@ class CompatibleId(usb_descriptors.Descriptor):
 CompatibleId.AddComputedField('wLength', 'H', 'struct_size')
 CompatibleId.AddFixedField('wDescriptorType', 'H', 0x03)
 CompatibleId.AddField('CompatibleID', '8s')
-CompatibleId.AddField('SubCompatibleID', '8s', default='')
+CompatibleId.AddField('SubCompatibleID', '8s', default=b'')
